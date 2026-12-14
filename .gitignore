@@ -1,0 +1,8 @@
+# Ignore runtime state, logs, and lock files
+runtime/
+*.log
+*.lock
+
+# Ignore private match files (Espanso also ignores _-prefixed files by default)
+match/_*.yml
+match/_*.yaml
