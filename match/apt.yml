@@ -1,0 +1,51 @@
+# APT package management shortcuts for terminal windows.
+filter_class: "terminal"
+
+matches:
+  # Install a package and automatically confirm the prompt.
+  - trigger: ":aptadd"
+    replace: "sudo apt install -y {{package}}"
+    vars:
+      - name: package
+        type: echo
+        params:
+          echo: ""
+
+  # Refresh package lists and upgrade installed packages.
+  - trigger: ":aptup"
+    replace: "sudo apt update && sudo apt upgrade -y"
+
+  # Remove a package while keeping its configuration files.
+  - trigger: ":aptrm"
+    replace: "sudo apt remove {{package}}"
+    vars:
+      - name: package
+        type: echo
+        params:
+          echo: ""
+
+  # Search package names and descriptions.
+  - trigger: ":aptfind"
+    replace: "apt search {{query}}"
+    vars:
+      - name: query
+        type: echo
+        params:
+          echo: ""
+  
+  # Remove unused packages and clean the local package cache.
+  - trigger: ":aptclean"
+    replace: "sudo apt autoremove -y && sudo apt clean"
+
+  # Display details about a package.
+  - trigger: ":aptshow"
+    replace: "apt show {{package}}"
+    vars:
+      - name: package
+        type: echo
+        params:
+          echo: ""
+
+  # List packages with available upgrades.
+  - trigger: ":aptlup"
+    replace: "apt list --upgradable"

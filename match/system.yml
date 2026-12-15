@@ -1,0 +1,35 @@
+# systemd service management shortcuts for terminal windows.
+filter_class: "terminal"
+
+matches:
+  # Restart a service by name.
+  - trigger: ":sctlr"
+    replace: "sudo systemctl restart {{service}}"
+    vars:
+      - name: service
+        type: echo
+        params:
+          echo: ""
+
+  # Show the status of a service.
+  - trigger: ":sctls"
+    replace: "sudo systemctl status {{service}}"
+    vars:
+      - name: service
+        type: echo
+        params:
+          echo: ""
+
+  # Show the latest 100 log entries for a service.
+  - trigger: ":jctlog"
+    replace: "sudo journalctl -u {{service}} -n 100 --no-pager"
+    vars:
+      - name: service
+        type: echo
+        params:
+          echo: ""
+
+  # List failed systemd units.
+  - trigger: ":sctlf"
+    replace: "systemctl --failed"
+

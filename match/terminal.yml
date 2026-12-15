@@ -1,0 +1,46 @@
+# General command-line shortcuts for terminal windows.
+filter_class: "terminal"
+
+matches:
+  # Clear the terminal display.
+  - trigger: ":cr"
+    replace: "clear"
+    
+  # Exit the current shell.
+  - trigger: ":q"
+    replace: "exit"
+
+  # List files, including hidden ones, with details.
+  - trigger: ":ls"
+    replace: "ls -lah {{dir}}"
+    vars:
+      - name: dir
+        type: echo
+        params:
+          echo: ""
+
+  # Find processes whose command lines match a keyword.
+  - trigger: ":psg"
+    replace: "ps aux | grep {{keyword}}"
+    vars:
+      - name: keyword
+        type: echo
+        params:
+          echo: ""
+
+  # Print the current working directory.
+  - trigger: ":cwd"
+    replace: "pwd"
+
+  # Create a directory and any missing parent directories.
+  - trigger: ":mkd"
+    replace: "mkdir -p {{dir}}"
+    vars:
+      - name: dir
+        type: echo
+        params:
+          echo: ""
+
+  # Show filesystem space usage in human-readable units.
+  - trigger: ":disk"
+    replace: "df -h"
