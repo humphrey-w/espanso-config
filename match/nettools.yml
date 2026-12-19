@@ -1,0 +1,85 @@
+# Network diagnostics and connectivity shortcuts for terminal windows.
+filter_class: "terminal"
+
+matches:
+  # Send a limited number of ICMP requests to a host.
+  - trigger: ":pg"
+    replace: "ping -c 4 {{server}}"
+    vars:
+      - name: server
+        type: echo
+        params:
+          echo: "8.8.8.8"
+
+  # Trace the network route to a host.
+  - trigger: ":tcr"
+    replace: "traceroute {{server}}"
+    vars:
+      - name: server
+        type: echo
+        params:
+          echo: "8.8.8.8"
+
+  # Resolve a hostname or IP address using the system DNS resolver.
+  - trigger: ":dns"
+    replace: "getent hosts {{server}}"
+    vars:
+      - name: server
+        type: echo
+        params:
+          echo: "example.com"
+
+  # Show network interfaces and IP addresses.
+  - trigger: ":netif"
+    replace: "ip -brief address"
+
+  # Show the system routing table.
+  - trigger: ":route"
+    replace: "ip route"
+
+  # Show the default network gateway.
+  - trigger: ":gateway"
+    replace: "ip route show default"
+
+  # Show listening and established TCP and UDP connections.
+  - trigger: ":ss"
+    replace: "sudo ss -tulpn"
+
+  # Show listening sockets using lsof.
+  - trigger: ":ports"
+    replace: "sudo lsof -i -P -n | grep LISTEN"
+
+  # Test whether a TCP port accepts connections.
+  - trigger: ":porttest"
+    replace: "nc -vz {{server}} {{port}}"
+    vars:
+      - name: server
+        type: echo
+        params:
+          echo: "example.com"
+      - name: port
+        type: echo
+        params:
+          echo: "443"
+
+  # Retrieve HTTP response headers.
+  - trigger: ":headers"
+    replace: "curl -I {{url}}"
+    vars:
+      - name: url
+        type: echo
+        params:
+          echo: "https://example.com"
+
+  # Download a URL.
+  - trigger: ":wget"
+    replace: "wget {{url}}"
+    vars:
+      - name: url
+        type: echo
+        params:
+          echo: ""
+
+  # Show the public IP address reported over HTTPS.
+  - trigger: ":myip"
+    replace: "curl https://ifconfig.me"
