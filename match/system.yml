@@ -33,3 +33,37 @@ matches:
   - trigger: ":sctlf"
     replace: "systemctl --failed"
 
+  # Edit a systemd service file.
+  - trigger: ":sctle"
+    replace: "sudo systemctl edit {{service}}"
+    vars:
+      - name: service
+        type: echo
+        params:
+          echo: ""
+
+  # Reload systemd manager configuration.
+  - trigger: ":sctlrld"
+    replace: "sudo systemctl daemon-reload"
+
+  # Restart a service by name as user.
+  - trigger: ":sctlur"
+    replace: "systemctl --user restart {{service}}"
+    vars:
+      - name: service
+        type: echo
+        params:
+          echo: ""
+
+  # Edit a systemd service file as user.
+  - trigger: ":sctlue"
+    replace: "systemctl --user edit {{service}}"
+    vars:
+      - name: service
+        type: echo
+        params:
+          echo: ""
+
+  # Reload systemd manager configuration as user.
+  - trigger: ":sctlurld"
+    replace: "systemctl --user daemon-reload"
