@@ -1,0 +1,142 @@
+# Docker and Docker Compose shortcuts for terminal windows.
+filter_class: "terminal"
+
+matches:
+  # List all containers, including stopped containers.
+  - trigger: ":dps"
+    replace: "docker ps -a"
+
+  # List local Docker images.
+  - trigger: ":di"
+    replace: "docker images"
+
+  # List dangling, unreferenced images.
+  - trigger: ":didang"
+    replace: "docker image ls --filter dangling=true"
+
+  # Remove a stopped container.
+  - trigger: ":drm"
+    replace: "docker rm {{container}}"
+    vars:
+      - name: container
+        type: echo
+        params:
+          echo: ""
+
+  # Stop a running container.
+  - trigger: ":dstop"
+    replace: "docker stop {{container}}"
+    vars:
+      - name: container
+        type: echo
+        params:
+          echo: ""
+
+  # Start a stopped container.
+  - trigger: ":dstart"
+    replace: "docker start {{container}}"
+    vars:
+      - name: container
+        type: echo
+        params:
+          echo: ""
+
+  # Restart a container.
+  - trigger: ":drestart"
+    replace: "docker restart {{container}}"
+    vars:
+      - name: container
+        type: echo
+        params:
+          echo: ""
+
+  # Follow a container's logs.
+  - trigger: ":dlog"
+    replace: "docker logs -f {{container}}"
+    vars:
+      - name: container
+        type: echo
+        params:
+          echo: ""
+
+  # Show the most recent 100 log lines from a container.
+  - trigger: ":dlogt"
+    replace: "docker logs --tail 100 -f {{container}}"
+    vars:
+      - name: container
+        type: echo
+        params:
+          echo: ""
+
+  # Open an interactive shell in a container.
+  - trigger: ":dexec"
+    replace: "docker exec -it {{container}} sh"
+    vars:
+      - name: container
+        type: echo
+        params:
+          echo: ""
+
+  # Open Bash in a container.
+  - trigger: ":dexecb"
+    replace: "docker exec -it {{container}} /bin/bash"
+    vars:
+      - name: container
+        type: echo
+        params:
+          echo: ""
+
+  # Inspect a container's configuration and runtime state.
+  - trigger: ":dinspect"
+    replace: "docker inspect {{container}}"
+    vars:
+      - name: container
+        type: echo
+        params:
+          echo: ""
+
+  # Display live resource usage for containers.
+  - trigger: ":dstats"
+    replace: "docker stats"
+
+  # List Docker volumes.
+  - trigger: ":dvol"
+    replace: "docker volume ls"
+
+  # List Docker networks.
+  - trigger: ":dnet"
+    replace: "docker network ls"
+
+  # Build an image from the current directory.
+  - trigger: ":dbuild"
+    replace: "docker build -t {{image}} ."
+    vars:
+      - name: image
+        type: echo
+        params:
+          echo: ""
+
+  # Run an image interactively and remove the container afterward.
+  - trigger: ":drun"
+    replace: "docker run --rm -it {{image}}"
+    vars:
+      - name: image
+        type: echo
+        params:
+          echo: ""
+
+  # Start Compose services in detached mode.
+  - trigger: ":dcup"
+    replace: "docker compose up -d"
+
+  # Stop and remove Compose services and their networks.
+  - trigger: ":dcdown"
+    replace: "docker compose down"
+
+  # Follow logs from Compose services.
+  - trigger: ":dclogs"
+    replace: "docker compose logs -f"
+
+  # Remove unused containers, networks, and dangling images.
+  - trigger: ":dcleanup"
+    replace: "docker system prune -f"
