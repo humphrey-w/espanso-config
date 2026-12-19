@@ -58,3 +58,7 @@ show_notifications: false
 # Disable automatic restart while editing match files with autosave enabled.
 # This will prevent the automatic restart from happening every time you reload the config.
 auto_restart: false
+
+# Enable word boundary matching for triggers. This will ensure that triggers 
+# are only matched when they appear as whole words, rather than as part of other words.
+word: true
