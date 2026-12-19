@@ -1,0 +1,75 @@
+# Git shortcuts for terminal windows.
+filter_class: "terminal"
+
+matches:
+  # Show the repository status in short format.
+  - trigger: ":gst"
+    replace: "git status -sb"
+
+  # List local and remote branches.
+  - trigger: ":gbr"
+    replace: "git branch -a"
+
+  # Switch to a branch.
+  - trigger: ":gsw"
+    replace: "git switch {{branch}}"
+    vars:
+      - name: branch
+        type: echo
+        params:
+          echo: ""
+
+  # Stage all changed, deleted, and untracked files.
+  - trigger: ":gad"
+    replace: "git add -A"
+
+  # Commit staged changes with a message.
+  - trigger: ":gct"
+    replace: "git commit -m \"{{message}}\""
+    vars:
+      - name: message
+        type: echo
+        params:
+          echo: ""
+
+  # Select modified or untracked files to stage using fzf.
+  - trigger: ":gafz"
+    replace: "git add $(git ls-files -m -o --exclude-standard | fzf)"
+
+  # Push the current branch and set its upstream.
+  - trigger: ":gph"
+    replace: "git push -u origin $(git branch --show-current)"
+
+  # Fast-forward pull the selected branch from origin.
+  - trigger: ":gpl"
+    replace: "git pull --ff-only origin {{branch}}"
+    vars:
+      - name: branch
+        type: echo
+        params:
+          echo: ""
+
+  # Show unstaged changes.
+  - trigger: ":gdf"
+    replace: "git diff"
+
+  # Show a compact recent commit history.
+  - trigger: ":glg"
+    replace: "git log --oneline --decorate --graph -20"
+
+  # Stash tracked and staged changes.
+  - trigger: ":gsh"
+    replace: "git stash"
+
+  # Restore the latest stash and remove it from the stash list.
+  - trigger: ":gpo"
+    replace: "git stash pop"
+
+  # Restore a file in the working tree.
+  - trigger: ":grt"
+    replace: "git restore {{file}}"
+    vars:
+      - name: file
+        type: echo
+        params:
+          echo: ""
