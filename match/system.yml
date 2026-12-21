@@ -43,7 +43,7 @@ matches:
           echo: ""
 
   # Reload systemd manager configuration.
-  - trigger: ":sctlrld"
+  - trigger: ":sctldr"
     replace: "sudo systemctl daemon-reload"
 
   # Restart a service by name as user.
@@ -65,5 +65,5 @@ matches:
           echo: ""
 
   # Reload systemd manager configuration as user.
-  - trigger: ":sctlurld"
+  - trigger: ":sctludr"
     replace: "systemctl --user daemon-reload"
