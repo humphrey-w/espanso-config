@@ -1,0 +1,82 @@
+# Ollama model and service management shortcuts for terminal windows.
+filter_class: "terminal"
+
+matches:
+  # Start an interactive chat with a model.
+  - trigger: ":olrun"
+    replace: "ollama run {{model}}"
+    vars:
+      - name: model
+        type: echo
+        params:
+          echo: ""
+
+  # List locally installed models.
+  - trigger: ":ollist"
+    replace: "ollama list"
+
+  # Pull or download a model.
+  - trigger: ":olpull"
+    replace: "ollama pull {{model}}"
+    vars:
+      - name: model
+        type: echo
+        params:
+          echo: ""
+
+  # Remove a local model.
+  - trigger: ":olrm"
+    replace: "ollama rm {{model}}"
+    vars:
+      - name: model
+        type: echo
+        params:
+          echo: ""
+
+  # Create or replace a model from an Ollama Modelfile.
+  - trigger: ":olmake"
+    replace: "ollama create {{model}} -f {{modelfile}}"
+    vars:
+      - name: model
+        type: echo
+        params:
+          echo: ""
+      - name: modelfile
+        type: echo
+        params:
+          echo: "Modelfile"
+
+  # Copy a model to a new name.
+  - trigger: ":olcp"
+    replace: "ollama cp {{source}} {{target}}"
+    vars:
+      - name: source
+        type: echo
+        params:
+          echo: ""
+      - name: target
+        type: echo
+        params:
+          echo: ""
+
+  # Show information about a model.
+  - trigger: ":olshow"
+    replace: "ollama show {{model}}"
+    vars:
+      - name: model
+        type: echo
+        params:
+          echo: ""
+
+  # Show running models and memory usage.
+  - trigger: ":olps"
+    replace: "ollama ps"
+
+  # Stop a running model.
+  - trigger: ":olstop"
+    replace: "ollama stop {{model}}"
+    vars:
+      - name: model
+        type: echo
+        params:
+          echo: ""
