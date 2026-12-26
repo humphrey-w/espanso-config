@@ -46,6 +46,15 @@ matches:
   - trigger: ":sctldr"
     replace: "sudo systemctl daemon-reload"
 
+  # Stop a service by name.
+  - trigger: ":sctlt"
+    replace: "sudo systemctl stop {{service}}"
+    vars:
+      - name: service
+        type: echo
+        params:
+          echo: ""
+
   # Restart a service by name as user.
   - trigger: ":sctlur"
     replace: "systemctl --user restart {{service}}"
@@ -67,3 +76,12 @@ matches:
   # Reload systemd manager configuration as user.
   - trigger: ":sctludr"
     replace: "systemctl --user daemon-reload"
+
+  # Stop a service by name as user.
+  - trigger: ":sctlut"
+    replace: "systemctl --user stop {{service}}"
+    vars:
+      - name: service
+        type: echo
+        params:
+          echo: ""
