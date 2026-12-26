@@ -1,0 +1,80 @@
+# Tailscale network management shortcuts for terminal windows.
+filter_class: "terminal"
+
+matches:
+  # Show Tailscale connection status.
+  - trigger: ":tsst"
+    replace: "tailscale status"
+
+  # Show Tailscale status in JSON format.
+  - trigger: ":tsjson"
+    replace: "tailscale status --json"
+
+  # Show the Tailscale IP address.
+  - trigger: ":tsip"
+    replace: "tailscale ip"
+
+  # Ping another Tailscale peer.
+  - trigger: ":tsping"
+    replace: "tailscale ping {{target}}"
+    vars:
+      - name: target
+        type: echo
+        params:
+          echo: ""
+
+  # Connect Tailscale and authenticate if needed.
+  - trigger: ":tsup"
+    replace: "sudo tailscale up"
+
+  # Disconnect Tailscale.
+  - trigger: ":tsdown"
+    replace: "sudo tailscale down"
+
+  # Reauthenticate Tailscale.
+  - trigger: ":tslogin"
+    replace: "sudo tailscale up --force-reauth"
+
+  # List Tailscale SSH destinations.
+  - trigger: ":tssh"
+    replace: "tailscale ssh {{target}}"
+    vars:
+      - name: target
+        type: echo
+        params:
+          echo: ""
+
+  # Copy a file to a Tailscale peer.
+  - trigger: ":tscp"
+    replace: "scp {{source}} {{target}}:"
+    vars:
+      - name: source
+        type: echo
+        params:
+          echo: ""
+      - name: target
+        type: echo
+        params:
+          echo: ""
+
+  # Serve a local HTTPS port over Tailscale.
+  - trigger: ":tsserve"
+    replace: "sudo tailscale serve --bg {{port}}"
+    vars:
+      - name: port
+        type: echo
+        params:
+          echo: "443"
+
+  # Disable Tailscale serve.
+  - trigger: ":tsoff"
+    replace: "sudo tailscale serve --https={{port}} off "
+    vars:
+      - name: port
+        type: echo
+        params:
+          echo: "443"
+
+  # Show the current Tailscale serve configuration.
+  - trigger: ":tssr"
+    replace: "tailscale serve status"
