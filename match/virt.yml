@@ -1,0 +1,217 @@
+# QEMU, KVM, and libvirt shortcuts for terminal windows.
+filter_class: "terminal"
+
+matches:
+  # List all libvirt domains.
+  - trigger: ":vmlist"
+    replace: "virsh list --all"
+
+  # Show information about a VM.
+  - trigger: ":vminfo"
+    replace: "virsh dominfo {{vm}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+
+  # Start a VM.
+  - trigger: ":vmstart"
+    replace: "virsh start {{vm}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+
+  # Shut down a VM through the guest.
+  - trigger: ":vmstop"
+    replace: "virsh shutdown {{vm}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+
+  # Force a VM off.
+  - trigger: ":vmforce"
+    replace: "virsh destroy {{vm}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+
+  # Reboot a VM through the guest.
+  - trigger: ":vmreboot"
+    replace: "virsh reboot {{vm}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+
+  # Restart a VM immediately.
+  - trigger: ":vmreset"
+    replace: "virsh reset {{vm}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+
+  # Open a VM console.
+  - trigger: ":vmconsole"
+    replace: "virsh console {{vm}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+
+  # Open graphical configuration or edit a VM XML definition.
+  - trigger: ":vmedit"
+    replace: "virsh edit {{vm}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+
+  # Show current resource usage for each VM.
+  - trigger: ":vmstats"
+    replace: "virsh domstats"
+
+  # Show recent VM console logs.
+  - trigger: ":vmlog"
+    replace: "virsh domdisplay {{vm}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+
+  # Create a temporary snapshot.
+  - trigger: ":vmsnapshot"
+    replace: "virsh snapshot-create-as {{vm}} {{snapshot}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+      - name: snapshot
+        type: echo
+        params:
+          echo: ""
+
+  # List snapshots for a VM.
+  - trigger: ":vmsnaplist"
+    replace: "virsh snapshot-list {{vm}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+
+  # Restore a VM snapshot.
+  - trigger: ":vmsnapres"
+    replace: "virsh snapshot-revert {{vm}} {{snapshot}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+      - name: snapshot
+        type: echo
+        params:
+          echo: ""
+
+  # Delete a VM snapshot.
+  - trigger: ":vmsnapdel"
+    replace: "virsh snapshot-delete {{vm}} {{snapshot}}"
+    vars:
+      - name: vm
+        type: echo
+        params:
+          echo: ""
+      - name: snapshot
+        type: echo
+        params:
+          echo: ""
+
+  # List virtual storage pools.
+  - trigger: ":vmpools"
+    replace: "virsh pool-list --all"
+
+  # List volumes in a storage pool.
+  - trigger: ":vmvolumes"
+    replace: "virsh vol-list {{pool}}"
+    vars:
+      - name: pool
+        type: echo
+        params:
+          echo: ""
+
+  # List virtual networks.
+  - trigger: ":vmnetworks"
+    replace: "virsh net-list --all"
+
+  # Create a disk image.
+  - trigger: ":qimgcreate"
+    replace: "qemu-img create -f qcow2 {{image}} {{size}}"
+    vars:
+      - name: image
+        type: echo
+        params:
+          echo: ""
+      - name: size
+        type: echo
+        params:
+          echo: "20G"
+
+  # Show a disk image's details.
+  - trigger: ":qimginfo"
+    replace: "qemu-img info {{image}}"
+    vars:
+      - name: image
+        type: echo
+        params:
+          echo: ""
+
+  # Resize a disk image.
+  - trigger: ":qimgresize"
+    replace: "qemu-img resize {{image}} {{size}}"
+    vars:
+      - name: image
+        type: echo
+        params:
+          echo: ""
+      - name: size
+        type: echo
+        params:
+          echo: "+10G"
+
+  # Convert a disk image format.
+  - trigger: ":qimgconvert"
+    replace: "qemu-img convert -p -f {{source_format}} -O {{target_format}} {{source}} {{target}}"
+    vars:
+      - name: source_format
+        type: echo
+        params:
+          echo: "raw"
+      - name: target_format
+        type: echo
+        params:
+          echo: "qcow2"
+      - name: source
+        type: echo
+        params:
+          echo: ""
+      - name: target
+        type: echo
+        params:
+          echo: ""
+
+  # Check KVM acceleration support.
+  - trigger: ":qcheck"
+    replace: "qemu-system-x86_64 -accel help"
