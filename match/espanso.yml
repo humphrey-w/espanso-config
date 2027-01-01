@@ -1,0 +1,82 @@
+# Espanso service, configuration, package, and match shortcuts.
+filter_class: "terminal"
+
+matches:
+  # Show the installed Espanso version.
+  - trigger: ":espver"
+    replace: "espanso --version"
+
+  # Show Espanso configuration paths.
+  - trigger: ":esppath"
+    replace: "espanso path"
+
+  # Start the Espanso daemon.
+  - trigger: ":espon"
+    replace: "espanso start"
+
+  # Stop the Espanso daemon.
+  - trigger: ":espoff"
+    replace: "espanso stop"
+
+  # Restart the Espanso daemon.
+  - trigger: ":esprst"
+    replace: "espanso restart"
+
+  # Show Espanso daemon logs.
+  - trigger: ":esplog"
+    replace: "espanso log"
+
+  # List active Espanso matches.
+  - trigger: ":esplist"
+    replace: "espanso match list"
+
+  # Execute a match by trigger.
+  - trigger: ":espexec"
+    replace: "espanso match exec {{trigger}}"
+    vars:
+      - name: trigger
+        type: echo
+        params:
+          echo: ":"
+
+  # Edit the default configuration file.
+  - trigger: ":espedit"
+    replace: "espanso edit"
+
+  # Open the configuration directory.
+  - trigger: ":espconfig"
+    replace: "xdg-open \"$(espanso path | sed -n 's/^Config: //p')\""
+
+  # List installed Espanso packages.
+  - trigger: ":esppkgs"
+    replace: "espanso package list"
+
+  # Install an Espanso package.
+  - trigger: ":espkgadd"
+    replace: "espanso package install {{package}}"
+    vars:
+      - name: package
+        type: echo
+        params:
+          echo: ""
+
+  # Remove an Espanso package.
+  - trigger: ":espkgrm"
+    replace: "espanso package remove {{package}}"
+    vars:
+      - name: package
+        type: echo
+        params:
+          echo: ""
+
+  # Update installed Espanso packages.
+  - trigger: ":espkgupdate"
+    replace: "espanso package update"
+
+  # Enable Espanso service auto-start.
+  - trigger: ":espup"
+    replace: "espanso service register"
+
+  # Disable Espanso service auto-start.
+  - trigger: ":espdown"
+    replace: "espanso service unregister"
