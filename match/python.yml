@@ -1,0 +1,137 @@
+# Python interpreter, pip, Conda, and virtual environment shortcuts.
+filter_class: "terminal"
+
+matches:
+  # Show the default Python version.
+  - trigger: ":pyver"
+    replace: "python --version"
+
+  # Run a Python script.
+  - trigger: ":pyrun"
+    replace: "python3 {{script}}"
+    vars:
+      - name: script
+        type: echo
+        params:
+          echo: ""
+
+  # Open an interactive Python shell.
+  - trigger: ":pyrepl"
+    replace: "python3"
+
+  # Create a virtual environment with the standard library.
+  - trigger: ":pyvenvmk"
+    replace: "python3 -m venv {{path}}"
+    vars:
+      - name: path
+        type: echo
+        params:
+          echo: ".venv"
+
+  # Activate a virtual environment.
+  - trigger: ":pyenvon"
+    replace: "source {{path}}/bin/activate"
+    vars:
+      - name: path
+        type: echo
+        params:
+          echo: ".venv"
+
+  # Deactivate the active virtual environment.
+  - trigger: ":pyenvoff"
+    replace: "deactivate"
+
+  # List Conda environments.
+  - trigger: ":condalist"
+    replace: "conda env list"
+
+  # Create a Conda environment with a Python version.
+  - trigger: ":condamk"
+    replace: "conda create -n {{env}} python={{version}}"
+    vars:
+      - name: env
+        type: echo
+        params:
+          echo: ""
+      - name: version
+        type: echo
+        params:
+          echo: "3.12"
+
+  # Activate a Conda environment.
+  - trigger: ":condaon"
+    replace: "conda activate {{env}}"
+    vars:
+      - name: env
+        type: echo
+        params:
+          echo: ""
+
+  # Deactivate the active Conda environment.
+  - trigger: ":condaoff"
+    replace: "conda deactivate"
+
+  # Remove a Conda environment.
+  - trigger: ":condarm"
+    replace: "conda remove -n {{env}} --all -y"
+    vars:
+      - name: env
+        type: echo
+        params:
+          echo: ""
+
+  # Export the active Conda environment.
+  - trigger: ":condaexport"
+    replace: "conda env export > environment.yml"
+
+  # Update a Conda environment from environment.yml.
+  - trigger: ":condaupdate"
+    replace: "conda env update -f environment.yml --prune"
+
+  # Install a package with pip through the current Python interpreter.
+  - trigger: ":pipadd"
+    replace: "python3 -m pip install {{package}}"
+    vars:
+      - name: package
+        type: echo
+        params:
+          echo: ""
+
+  # Upgrade a package with pip.
+  - trigger: ":pipupgrade"
+    replace: "python3 -m pip install --upgrade {{package}}"
+    vars:
+      - name: package
+        type: echo
+        params:
+          echo: ""
+
+  # Uninstall a package with pip.
+  - trigger: ":piprm"
+    replace: "python3 -m pip uninstall {{package}}"
+    vars:
+      - name: package
+        type: echo
+        params:
+          echo: ""
+
+  # List installed pip packages.
+  - trigger: ":piplist"
+    replace: "python3 -m pip list"
+
+  # Show information about an installed package.
+  - trigger: ":pipshow"
+    replace: "python3 -m pip show {{package}}"
+    vars:
+      - name: package
+        type: echo
+        params:
+          echo: ""
+
+  # Install packages from requirements.txt.
+  - trigger: ":pipreq"
+    replace: "python3 -m pip install -r requirements.txt"
+
+  # Save installed packages to requirements.txt.
+  - trigger: ":pipsave"
+    replace: "python3 -m pip freeze > requirements.txt"
