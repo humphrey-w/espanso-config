@@ -3,7 +3,7 @@ filter_class: "terminal"
 
 matches:
   # Restart a service by name.
-  - trigger: ":sctlr"
+  - trigger: ":sctlrst"
     replace: "sudo systemctl restart {{service}}"
     vars:
       - name: service
@@ -12,7 +12,7 @@ matches:
           echo: ""
 
   # Show the status of a service.
-  - trigger: ":sctls"
+  - trigger: ":sctlinfo"
     replace: "sudo systemctl status {{service}}"
     vars:
       - name: service
@@ -30,11 +30,11 @@ matches:
           echo: ""
 
   # List failed systemd units.
-  - trigger: ":sctlf"
+  - trigger: ":sctlfail"
     replace: "systemctl --failed"
 
   # Edit a systemd service file.
-  - trigger: ":sctle"
+  - trigger: ":sctledit"
     replace: "sudo systemctl edit {{service}}"
     vars:
       - name: service
@@ -47,7 +47,7 @@ matches:
     replace: "sudo systemctl daemon-reload"
 
   # Stop a service by name.
-  - trigger: ":sctlt"
+  - trigger: ":sctlstop"
     replace: "sudo systemctl stop {{service}}"
     vars:
       - name: service
@@ -56,7 +56,7 @@ matches:
           echo: ""
 
   # Restart a service by name as user.
-  - trigger: ":sctlur"
+  - trigger: ":sctlurst"
     replace: "systemctl --user restart {{service}}"
     vars:
       - name: service
@@ -65,7 +65,7 @@ matches:
           echo: ""
 
   # Edit a systemd service file as user.
-  - trigger: ":sctlue"
+  - trigger: ":sctluedit"
     replace: "systemctl --user edit {{service}}"
     vars:
       - name: service
@@ -78,7 +78,7 @@ matches:
     replace: "systemctl --user daemon-reload"
 
   # Stop a service by name as user.
-  - trigger: ":sctlut"
+  - trigger: ":sctlustop"
     replace: "systemctl --user stop {{service}}"
     vars:
       - name: service

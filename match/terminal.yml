@@ -3,7 +3,7 @@ filter_class: "terminal"
 
 matches:
   # Clear the terminal display.
-  - trigger: ":cr"
+  - trigger: ":cl"
     replace: "clear"
     
   # Exit the current shell.
@@ -27,10 +27,6 @@ matches:
         type: echo
         params:
           echo: ""
-
-  # Print the current working directory.
-  - trigger: ":cwd"
-    replace: "pwd"
 
   # Create a directory and any missing parent directories.
   - trigger: ":mkd"

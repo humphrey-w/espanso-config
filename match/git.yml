@@ -20,7 +20,7 @@ matches:
           echo: ""
 
   # Stage all changed, deleted, and untracked files.
-  - trigger: ":gad"
+  - trigger: ":gadd"
     replace: "git add -A"
 
   # Commit staged changes with a message.
@@ -50,23 +50,23 @@ matches:
           echo: ""
 
   # Show unstaged changes.
-  - trigger: ":gdf"
+  - trigger: ":gdiff"
     replace: "git diff"
 
   # Show a compact recent commit history.
-  - trigger: ":glg"
+  - trigger: ":glog"
     replace: "git log --oneline --decorate --graph -20"
 
   # Stash tracked and staged changes.
-  - trigger: ":gsh"
+  - trigger: ":gstash"
     replace: "git stash"
 
   # Restore the latest stash and remove it from the stash list.
-  - trigger: ":gpo"
+  - trigger: ":gpop"
     replace: "git stash pop"
 
   # Restore a file in the working tree.
-  - trigger: ":grt"
+  - trigger: ":grst"
     replace: "git restore {{file}}"
     vars:
       - name: file

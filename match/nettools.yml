@@ -3,7 +3,7 @@ filter_class: "terminal"
 
 matches:
   # Send a limited number of ICMP requests to a host.
-  - trigger: ":pg"
+  - trigger: ":ping"
     replace: "ping -c 4 {{server}}"
     vars:
       - name: server

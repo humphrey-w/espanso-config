@@ -42,7 +42,7 @@ matches:
     replace: "deactivate"
 
   # List Conda environments.
-  - trigger: ":condalist"
+  - trigger: ":condals"
     replace: "conda env list"
 
   # Create a Conda environment with a Python version.
@@ -81,11 +81,11 @@ matches:
           echo: ""
 
   # Export the active Conda environment.
-  - trigger: ":condaexport"
+  - trigger: ":condaexp"
     replace: "conda env export > environment.yml"
 
   # Update a Conda environment from environment.yml.
-  - trigger: ":condaupdate"
+  - trigger: ":condaupd"
     replace: "conda env update -f environment.yml --prune"
 
   # Install a package with pip through the current Python interpreter.
@@ -98,7 +98,7 @@ matches:
           echo: ""
 
   # Upgrade a package with pip.
-  - trigger: ":pipupgrade"
+  - trigger: ":pipupg"
     replace: "python3 -m pip install --upgrade {{package}}"
     vars:
       - name: package
@@ -116,7 +116,7 @@ matches:
           echo: ""
 
   # List installed pip packages.
-  - trigger: ":piplist"
+  - trigger: ":pipls"
     replace: "python3 -m pip list"
 
   # Show information about an installed package.

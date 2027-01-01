@@ -3,7 +3,7 @@ filter_class: "terminal"
 
 matches:
   # Show Tailscale connection status.
-  - trigger: ":tsst"
+  - trigger: ":tsinfo"
     replace: "tailscale status"
 
   # Show Tailscale status in JSON format.
@@ -76,5 +76,5 @@ matches:
           echo: "443"
 
   # Show the current Tailscale serve configuration.
-  - trigger: ":tssr"
+  - trigger: ":tsts"
     replace: "tailscale serve status"

@@ -27,7 +27,7 @@ matches:
     replace: "espanso log"
 
   # List active Espanso matches.
-  - trigger: ":esplist"
+  - trigger: ":espls"
     replace: "espanso match list"
 
   # Execute a match by trigger.
@@ -44,7 +44,7 @@ matches:
     replace: "espanso edit"
 
   # Open the configuration directory.
-  - trigger: ":espconfig"
+  - trigger: ":espcfg"
     replace: "xdg-open \"$(espanso path | sed -n 's/^Config: //p')\""
 
   # List installed Espanso packages.
@@ -70,7 +70,7 @@ matches:
           echo: ""
 
   # Update installed Espanso packages.
-  - trigger: ":espkgupdate"
+  - trigger: ":espkgupd"
     replace: "espanso package update"
 
   # Enable Espanso service auto-start.

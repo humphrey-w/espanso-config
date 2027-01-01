@@ -12,7 +12,7 @@ matches:
           echo: ""
 
   # Refresh package lists and upgrade installed packages.
-  - trigger: ":aptup"
+  - trigger: ":aptupd"
     replace: "sudo apt update && sudo apt upgrade -y"
 
   # Remove a package while keeping its configuration files.
@@ -47,5 +47,5 @@ matches:
           echo: ""
 
   # List packages with available upgrades.
-  - trigger: ":aptlup"
+  - trigger: ":aptls"
     replace: "apt list --upgradable"

@@ -12,7 +12,7 @@ matches:
           echo: ""
 
   # List locally installed models.
-  - trigger: ":ollist"
+  - trigger: ":olls"
     replace: "ollama list"
 
   # Pull or download a model.
@@ -34,7 +34,7 @@ matches:
           echo: ""
 
   # Create or replace a model from an Ollama Modelfile.
-  - trigger: ":olmake"
+  - trigger: ":olmk"
     replace: "ollama create {{model}} -f {{modelfile}}"
     vars:
       - name: model

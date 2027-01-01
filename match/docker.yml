@@ -42,7 +42,7 @@ matches:
           echo: ""
 
   # Restart a container.
-  - trigger: ":drestart"
+  - trigger: ":drst"
     replace: "docker restart {{container}}"
     vars:
       - name: container
@@ -60,7 +60,7 @@ matches:
           echo: ""
 
   # Show the most recent 100 log lines from a container.
-  - trigger: ":dlogt"
+  - trigger: ":dtail"
     replace: "docker logs --tail 100 -f {{container}}"
     vars:
       - name: container
@@ -78,7 +78,7 @@ matches:
           echo: ""
 
   # Open Bash in a container.
-  - trigger: ":dexecb"
+  - trigger: ":dexec"
     replace: "docker exec -it {{container}} /bin/bash"
     vars:
       - name: container
@@ -104,7 +104,7 @@ matches:
     replace: "docker volume ls"
 
   # List Docker networks.
-  - trigger: ":dnet"
+  - trigger: ":dnetls"
     replace: "docker network ls"
 
   # Build an image from the current directory.
@@ -138,5 +138,5 @@ matches:
     replace: "docker compose logs -f"
 
   # Remove unused containers, networks, and dangling images.
-  - trigger: ":dcleanup"
+  - trigger: ":dcprune"
     replace: "docker system prune -f"
