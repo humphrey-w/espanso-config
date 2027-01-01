@@ -17,7 +17,7 @@ matches:
 
   # Remove a package while keeping its configuration files.
   - trigger: ":aptrm"
-    replace: "sudo apt remove {{package}}"
+    replace: "sudo apt remove -y {{package}}"
     vars:
       - name: package
         type: echo
